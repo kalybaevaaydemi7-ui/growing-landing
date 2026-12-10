@@ -1791,76 +1791,66 @@ body.dark .visual-orbit {
   display: none;
 }
 
-.projects-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1rem;
-  margin-bottom: 1.5rem;
-}
-
-.categories {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.category.active {
-  background: var(--accent);
-  color: var(--white);
-  border-color: var(--accent);
-}
-
-.projects-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
-}
-
-.project-card {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.25rem;
-  background: var(--white);
-}
-
-.project-card_image {
-  width: 100%;
-  height: 11rem;
-  object-fit: cover;
-  border-radius: 0.75rem;
+.contact-form label {
   display: block;
-  margin-bottom: 0.9rem;
+  margin-top: 0.9rem;
+  margin-bottom: 0.35rem;
 }
 
-.project-card_techs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0.6rem 0;
+.contact-form select {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem 0.95rem;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  font: inherit;
 }
 
-.tech-tag {
-  font-size: 0.78rem;
-  padding: 0.25rem 0.6rem;
-  border-radius: 999px;
-  background: var(--lavender);
-  color: var(--accent-dark);
-}
-
-body.dark .project-card {
-  background: #1e293b;
-  border-color: #334155;
-  color: #e2e8f0;
-}
-
-@media (max-width: 48rem) {
-  .projects-list {
-    grid-template-columns: 1fr;
-  }
-}
-
-.filter-button.is-selected {
-  background: var(--accent, #2563eb);
+.contact-form select option {
+  background-color: #161622;
   color: #ffffff;
+}
+
+.contact-form input.invalid,
+.contact-form select.invalid,
+.contact-form textarea.invalid {
+  border-color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.08);
+}
+
+.contact-form input.valid,
+.contact-form select.valid,
+.contact-form textarea.valid {
+  border-color: #22c55e;
+}
+
+.field-error,
+.error-message {
+  display: block;
+  min-height: 1.1rem;
+  margin-top: 0.25rem;
+  color: #f87171;
+  font-size: 0.85rem;
+}
+
+.message-meta {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  margin-top: 0.25rem;
+}
+
+.checkbox-label {
+  display: flex !important;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: auto;
+  margin: 0;
 }

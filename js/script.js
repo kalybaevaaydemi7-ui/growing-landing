@@ -588,3 +588,249 @@ if (showMoreBtn) {
 
 // Начальная отрисовка после подключения обработчиков
 updateProjects();
+
+let query = "";
+
+const searchInput = document.getElementById("project-search");
+const clearSearchBtn = document.getElementById("clear-search");
+
+function searchProjects(items, searchQuery = "") {
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  if (!normalizedQuery) {
+    return items;
+  }
+
+  return items.filter((project) => {
+    const titleMatch = project.title.toLowerCase().includes(normalizedQuery);
+    const descMatch = project.description.toLowerCase().includes(normalizedQuery);
+    const techMatch = project.technologies.some((tech) =>
+      tech.toLowerCase().includes(normalizedQuery)
+    );
+
+    return titleMatch || descMatch || techMatch;
+  });
+}
+
+function updateProjects() {
+  const searched = searchProjects(projects, query);
+  const byCategory = filterProjects(searched, category);
+  const byTech = filterByTechnology(byCategory, technology);
+  const sorted = sortProjects(byTech, sortBy);
+
+  renderProjects(sorted, limit);
+  updateCounter(sorted.length);
+  updateEmptyState(sorted);
+}
+
+if (searchInput) {
+  searchInput.addEventListener("input", () => {
+    query = searchInput.value;
+    limit = 4;
+    updateProjects();
+  });
+}
+
+if (clearSearchBtn && searchInput) {
+  clearSearchBtn.addEventListener("click", () => {
+    searchInput.value = "";
+    query = "";
+    limit = 4;
+    updateProjects();
+  });
+}
+
+const contactForm = document.getElementById("contact-form");
+const nameInput = document.getElementById("contact-name");
+const emailInput = document.getElementById("contact-email");
+const phoneInput = document.getElementById("contact-phone");
+const serviceSelect = document.getElementById("contact-service");
+const messageInput = document.getElementById("contact-message");
+const agreementInput = document.getElementById("contact-agreement");
+
+const nameError = document.getElementById("name-error");
+const emailError = document.getElementById("email-error");
+const phoneError = document.getElementById("phone-error");
+const serviceError = document.getElementById("service-error");
+const messageError = document.getElementById("message-error");
+const agreementError = document.getElementById("agreement-error");
+
+const messageCounter = document.getElementById("message-counter");
+const formStatus = document.getElementById("form-status");
+
+const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u;
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const phoneRe = /^\+996\d{9}$/;
+
+function showResult(input, errorEl, message) {
+  if (errorEl) {
+    errorEl.textContent = message;
+  }
+  if (input) {
+    const hasError = message !== "";
+    input.classList.toggle("invalid", hasError);
+    input.classList.toggle("valid", !hasError);
+    input.setAttribute("aria-invalid", String(hasError));
+  }
+  return message === "";
+}
+
+function clearValidationVisuals() {
+  const pairs = [
+    [nameInput, nameError],
+    [emailInput, emailError],
+    [phoneInput, phoneError],
+    [serviceSelect, serviceError],
+    [messageInput, messageError],
+    [agreementInput, agreementError]
+  ];
+
+  pairs.forEach(([input, errorEl]) => {
+    if (errorEl) {
+      errorEl.textContent = "";
+    }
+    if (input) {
+      input.classList.remove("invalid", "valid");
+      input.removeAttribute("aria-invalid");
+    }
+  });
+}
+
+function validateName() {
+  if (!nameInput) return true;
+  const value = nameInput.value.trim();
+
+  if (value.length < 2 || value.length > 50) {
+    return showResult(nameInput, nameError, "Имя должно содержать от 2 до 50 символов.");
+  }
+  if (!nameRe.test(value)) {
+    return showResult(nameInput, nameError, "Допускаются только буквы, пробел и дефис.");
+  }
+  return showResult(nameInput, nameError, "");
+}
+
+function validateEmail() {
+  if (!emailInput) return true;
+  const value = emailInput.value.trim();
+  const valid = emailRe.test(value);
+  return showResult(emailInput, emailError, valid ? "" : "Введите корректный email (например, student@example.com).");
+}
+
+function validatePhone() {
+  if (!phoneInput) return true;
+  const cleaned = phoneInput.value.trim().replace(/[\s()-]/g, "");
+  const valid = phoneRe.test(cleaned);
+  return showResult(phoneInput, phoneError, valid ? "" : "Введите номер в формате +996 (700) 123-456.");
+}
+
+function validateService() {
+  if (!serviceSelect) return true;
+  const valid = serviceSelect.value !== "";
+  return showResult(serviceSelect, serviceError, valid ? "" : "Выберите услугу из списка.");
+}
+
+function validateMessage() {
+  if (!messageInput) return true;
+  const text = messageInput.value.trim();
+  if (text.length < 10 || text.length > 500) {
+    return showResult(messageInput, messageError, "Сообщение должно содержать от 10 до 500 символов.");
+  }
+  return showResult(messageInput, messageError, "");
+}
+
+function validateAgreement() {
+  if (!agreementInput) return true;
+  const valid = agreementInput.checked;
+  return showResult(agreementInput, agreementError, valid ? "" : "Необходимо подтвердить согласие.");
+}
+
+function updateMessageCounter() {
+  if (!messageInput || !messageCounter) return;
+  messageCounter.textContent = `${messageInput.value.length} / 500`;
+}
+
+if (phoneInput) {
+  phoneInput.addEventListener("input", () => {
+    let digits = phoneInput.value.replace(/\D/g, "");
+
+    if (digits.startsWith("996")) {
+      digits = digits.slice(3);
+    }
+    digits = digits.slice(0, 9);
+
+    let formatted = "";
+    if (digits.length > 0) {
+      formatted = `+996 (${digits.slice(0, 3)}`;
+    }
+    if (digits.length > 3) {
+      formatted += `) ${digits.slice(3, 6)}`;
+    }
+    if (digits.length > 6) {
+      formatted += `-${digits.slice(6, 9)}`;
+    }
+
+    phoneInput.value = formatted;
+  });
+}
+
+if (messageInput) {
+  messageInput.addEventListener("input", updateMessageCounter);
+}
+
+if (contactForm) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const a = validateName();
+    const b = validateEmail();
+    const c = validatePhone();
+    const e = validateService();
+    const f = validateMessage();
+    const g = validateAgreement();
+
+    if (!(a && b && c && e && f && g)) {
+      if (formStatus) {
+        formStatus.textContent = "Проверьте выделенные поля и исправьте ошибки.";
+      }
+      return;
+    }
+
+    const formData = new FormData(contactForm);
+    const data = Object.fromEntries(formData);
+    console.log("Данные формы:", data);
+
+    if (formStatus) {
+      formStatus.textContent = "Заявка успешно отправлена (локальная проверка).";
+    }
+
+    contactForm.reset();
+    clearValidationVisuals();
+    updateMessageCounter();
+  });
+}
+
+const orderButtons = document.querySelectorAll("[data-service]");
+
+orderButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const selectedService = btn.dataset.service || "";
+
+    if (serviceSelect) {
+      serviceSelect.value = selectedService;
+      const optionText = serviceSelect.options[serviceSelect.selectedIndex]?.text || "";
+
+      if (messageInput && optionText) {
+        messageInput.value = `Здравствуйте! Интересует услуга: ${optionText}.`;
+        updateMessageCounter();
+      }
+    }
+
+    if (contactForm) {
+      contactForm.scrollIntoView({ behavior: "smooth" });
+    }
+    if (nameInput) {
+      nameInput.focus({ preventScroll: true });
+    }
+  });
+});
+
+updateProjects();
