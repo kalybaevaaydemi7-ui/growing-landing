@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О себе | Growing Landing</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+
+    <header class="header">
+        <a class="logo" href="index.html">Growing Landing</a>
+        <nav class="menu">
+            <a href="index.html">Главная</a>
+            <a href="#">Проекты</a>
+            <a href="about.html" class="active-link">Обо мне</a>
+            <a href="#">Контакты</a>
+        </nav>
+        <a href="#" class="contact-btn">Связаться</a>
+    </header>
+
+    <div class="main-container">
+
+        <section class="card profile-card">
+            <div class="profile-info">
+                <span class="badge">ОБО МНЕ — ЛАБОРАТОРНАЯ №8</span>
+                <h1 id="student-name">Айдеми </h1>
+                <p id="student-role" class="profession">Веб-разработчик</p>
+
+                <div class="meta-row">
+                    <span id="student-city">📍 Бишкек</span>
+                    <span id="student-age">📅 17 лет</span>
+                    <span id="student-status">🎓 Студент</span>
+                </div>
+
+                <p id="student-desc" class="desc-text">Изучаю веб-разработку, условия и логические операторы в JavaScript.</p>
+            </div>
+
+            <div class="profile-avatar">
+                <img id="avatar-img" src="dog/dog.img.jpg" alt="Аватар" style="width: 170px; height: 170px; object-fit: cover; border-radius: 1rem;">
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>1. Статус разработчика и проверка возраста</h2>
+            <p class="section-subtitle">Определение уровня с помощью if...else и проверка Junior</p>
+
+            <table class="info-table">
+                <tr>
+                    <td class="td-title">Количество проектов:</td>
+                    <td id="s1-projects">6</td>
+                </tr>
+                <tr>
+                    <td class="td-title">Опыт (месяцев):</td>
+                    <td id="s1-experience">2</td>
+                </tr>
+                <tr>
+                    <td class="td-title">Возраст:</td>
+                    <td id="s1-age">17</td>
+                </tr>
+                <tr>
+                    <td class="td-title">Уровень разработчика:</td>
+                    <td><strong id="s1-level" style="color: #12d97f;">Начинающий разработчик</strong></td>
+                </tr>
+                <tr>
+                    <td class="td-title">Возрастной статус:</td>
+                    <td id="s1-age-status">Несовершеннолетний</td>
+                </tr>
+                <tr>
+                    <td class="td-title">Статус Junior:</td>
+                    <td><strong id="s1-junior" style="color: #c92020;">Не может претендовать на Junior</strong></td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="card">
+            <h2>2. Доступ и стоимость услуг</h2>
+            <p class="section-subtitle">Проверка через логические операторы &&, ||, ! и расчет скидки</p>
+            <table class="info-table">
+                <tr>
+                    <td class="td-title">Статус пользователя:</td>
+                    <td id="s2-role">student</td>
+                </tr>
+                <tr>
+                    <td class="td-title">Регистрация:</td>
+                    <td id="s2-registered">Да</td>
+                </tr>
+                <tr>
+                    <td class="td-title">Статус доступа:</td>
+                    <td><strong id="s2-access" style="color: #ff0000;">Доступ запрещён (только с 18 лет!)</strong></td>
+                </tr>
+                <tr>
+                    <td class="td-title">Базовая стоимость:</td>
+                    <td id="s2-base-price">25000 сом</td>
+                </tr>
+                <tr>
+                    <td class="td-title">Скидка:</td>
+                    <td id="s2-discount">0% </td>
+                </tr>
+                <tr>
+                    <td class="td-title">Итоговая стоимость:</td>
+                    <td><strong id="s2-total-price" style="color: #579af2;">25000сом</strong></td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="card">
+            <h2>3. Категория проекта через switch</h2>
+            <p class="section-subtitle">Для проверки меняйте атрибут selected в HTML у нужного option</p>
+
+            <div style="margin-bottom: 1.5rem;">
+                <label for="projectType" style="display: block; font-size: 0.9rem; color: #64748b; margin-bottom: 0.5rem;">Выбранная категория:</label>
+                <select id="projectType" style="padding: 0.5rem 1rem; border-radius: 0.5rem; border: 1px solid #cbd5e1; font-size: 0.95rem; width: 100%; max-width: 300px; background: #fff;">
+                    <option value="web" selected>Веб-сайт</option>
+                    <option value="mobile">Мобильное приложение</option>
+                    <option value="game">Игра</option>
+                    <option value="design">UX/UI дизайн</option>
+                    <option value="other">Другое</option>
+                </select>
+            </div>
+
+            <table class="info-table">
+                <tr>
+                    <td class="td-title">Название категории:</td>
+                    <td><strong id="s3-title">...</strong></td>
+                </tr>
+                <tr>
+                    <td class="td-title">Описание:</td>
+                    <td id="s3-desc">...</td>
+                </tr>
+                <tr>
+                    <td class="td-title">Пример проекта:</td>
+                    <td id="s3-example">...</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="card" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #f8fafc; border: none;">
+            <h2 style="color: #ffffff;">4. Итоговая карточка разработчика</h2>
+            <p class="section-subtitle" style="color: #94a3b8;">Объединение всех результатов с использованием тернарного оператора (? :)</p>
+            <table class="info-table" style="border-color: rgba(255,255,255,0.1);">
+                <tr style="border-bottom-color: rgba(255,255,255,0.1);">
+                    <td class="td-title" style="color: #94a3b8;">Имя и возраст:</td>
+                    <td><span id="f-name">Айдеми</span>, <span id="f-age">23 года</span> (<span id="f-age-status" style="color: #38bdf8;">Совершеннолетний</span>)</td>
+                </tr>
+                <tr style="border-bottom-color: rgba(255,255,255,0.1);">
+                    <td class="td-title" style="color: #94a3b8;">Проекты и опыт:</td>
+                    <td><span id="f-projects">6</span> проектов, <span id="f-experience">8</span> мес. опыта</td>
+                </tr>
+                <tr style="border-bottom-color: rgba(255,255,255,0.1);">
+                    <td class="td-title" style="color: #94a3b8;">Уровень и статус:</td>
+                    <td><span id="f-level">Начинающий разработчик</span> | <span id="f-junior" style="color: #4ade80;">Junior доступен</span></td>
+                </tr>
+                <tr style="border-bottom-color: rgba(255,255,255,0.1);">
+                    <td class="td-title" style="color: #94a3b8;">Выбранная категория:</td>
+                    <td><span id="f-cat-title">Веб-сайт</span> — <span id="f-cat-desc">Создание сайтов и веб-приложений</span></td>
+                </tr>
+                <tr style="border-bottom-color: rgba(255,255,255,0.1);">
+                    <td class="td-title" style="color: #94a3b8;">Доступ и стоимость:</td>
+                    <td>Доступ: <span id="f-access" style="color: #f36c18;">Разрешён</span> | К оплате: <strong id="f-total" style="color: #579af2;">25000 сом</strong></td>
+                </tr>
+                <tr style="border-bottom: none;">
+                    <td class="td-title" style="color: #94a3b8;">Статус проекта:</td>
+                    <td><strong id="f-project-status" style="color: #fbbf24;">Завершён</strong></td>
+                </tr>
+            </table>
+        </section>
+
+        <div class="back-wrapper" style="margin-top: 2rem;">
+            <a href="index.html" class="back-btn">&larr; На главную</a>
+        </div>
+
+    </div>
+
+</body>
+</html>
