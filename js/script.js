@@ -12,9 +12,10 @@ const developer = {
   },
   skills: ["HTML", "CSS", "JavaScript", "Git", "Figma"],
   services: [
-    {icon: "◈",title: "Лендинги",description: "Современные одностраничные сайты с понятной структурой."},
-    { icon: "▦",title: "Адаптивная вёрстка",description: "Аккуратные интерфейсы для телефона, планшета и компьютера."},
-    { icon: "⌘",title: "Интерактивность",description: "Кнопки, формы и динамические элементы — скоро на JavaScript."}]
+    { icon: "◈", title: "Лендинги", description: "Современные одностраничные сайты с понятной структурой." },
+    { icon: "▦", title: "Адаптивная вёрстка", description: "Аккуратные интерфейсы для телефона, планшета и компьютера." },
+    { icon: "⌘", title: "Интерактивность", description: "Кнопки, формы и динамические элементы — скоро на JavaScript." }
+  ]
 };
 
 console.log(developer.name);
@@ -28,7 +29,6 @@ developer.projectsCount = developer.projectsCount + 1;
 developer.status = "Учусь и работаю";
 developer.contacts["telegram"] = "@student_demo";
 
-// Добавляем четвёртую услугу через push()
 developer.services.push({
   icon: "⚙",
   title: "Веб-приложения",
@@ -71,46 +71,37 @@ if (statSkills) statSkills.textContent = developer.skills.length;
 
 const availabilityEl = document.querySelector("#developer-availability");
 if (availabilityEl) {
-  if (developer.isAvailable === true) {
-    availabilityEl.textContent = "Открыт к новым проектам";
-  } else {
-    availabilityEl.textContent = "Сейчас не принимаю проекты";
-  }
+  availabilityEl.textContent = developer.isAvailable === true
+    ? "Открыт к новым проектам"
+    : "Сейчас не принимаю проекты";
 }
 
 for (let i = developer.skills.length - 1; i >= 0; i--) {
   console.log(developer.skills[i]);
 }
 
-// 01. Function  sayHello()
 function sayHello() {
   console.log("Привет, Growing Landing!");
 }
 sayHello();
 sayHello();
 
-// 02. Параметр и аргумент greet(name)
 function greet(name) {
   console.log(`Привет, ${name}`);
 }
 greet("Айбек");
 greet("Алина");
 
-// 03. Несколько параметров calculateTotal()
 function calculateTotal(price, quantity) {
   return price * quantity;
 }
-const total = calculateTotal(500, 3);
-console.log(total); 
+console.log(calculateTotal(500, 3));
 
-// 04. Возврат значения: calculateDiscount()
 function calculateDiscount(price, percent) {
   return price - (price * percent) / 100;
 }
-const finalPrice = calculateDiscount(1000, 15);
-console.log(finalPrice); 
+console.log(calculateDiscount(1000, 15));
 
-// 05. console.log() и return
 function printNumber() {
   console.log(10);
 }
@@ -119,27 +110,22 @@ function returnNumber() {
 }
 const a = printNumber();
 const b = returnNumber();
-console.log(a); // undefined
-console.log(b); 
+console.log(a);
+console.log(b);
 
-// 06. Область видимости: getDeveloperInfo()
 function getDeveloperInfo() {
-  const info = "Разработчик: " + developer.name;
-  return info;
+  return "Разработчик: " + developer.name;
 }
 console.log(getDeveloperInfo());
 
-// 07. Function Expression: getProjectCount
 const getProjectCount = function () {
   return developer.projectsCount;
 };
 console.log(getProjectCount());
 
-// 08. Arrow Function (стрелочные функции)
 const getExperience = () => developer.monthsLearning;
 console.log(getExperience());
 
-// 09. Сравнение трёх способов
 function first() {
   return "JavaScript";
 }
@@ -148,10 +134,7 @@ const second = function () {
 };
 const third = () => "JavaScript";
 console.log(first(), second(), third());
-// Function Declaration всплывает (hoisting), поэтому доступен до строки объявления,
-// а функции в const нельзя вызвать до инициализации (ReferenceError).
 
-// 10. showSkills(skills)
 function showSkills(skills) {
   for (let i = 0; i < skills.length; i++) {
     console.log(skills[i]);
@@ -159,7 +142,6 @@ function showSkills(skills) {
 }
 showSkills(developer.skills);
 
-// 11. createSkillTag(skill)
 function createSkillTag(skill) {
   const span = document.createElement("span");
   span.classList.add("skill");
@@ -167,7 +149,6 @@ function createSkillTag(skill) {
   return span;
 }
 
-// 12. renderSkills(skills)
 function renderSkills(skills) {
   const container = document.querySelector("#skills-list");
   if (!container) return;
@@ -177,7 +158,6 @@ function renderSkills(skills) {
   }
 }
 
-// 13. createServiceCard(service, index)
 function createServiceCard(service, index) {
   const card = document.createElement("article");
   card.classList.add("service-card");
@@ -209,7 +189,6 @@ function createServiceCard(service, index) {
   return card;
 }
 
-// 14. renderServices(services)
 function renderServices(services) {
   const container = document.querySelector("#services-list");
   if (!container) return;
@@ -219,13 +198,11 @@ function renderServices(services) {
   }
 }
 
-// 15. Вызов рендеринга и проверка обновления
 renderSkills(developer.skills);
 renderServices(developer.services);
 
 // --- 1. ПЕРЕКЛЮЧЕНИЕ ТЕМЫ ---
 const themeBtn = document.querySelector("#theme-toggle") || document.querySelector(".theme-toggle");
-console.log("Кнопка темы:", themeBtn);
 
 function updateThemeButton() {
   if (!themeBtn) return;
@@ -250,7 +227,6 @@ if (themeBtn) {
 
 // --- 2. FAQ-АККОРДЕОН ---
 const questions = document.querySelectorAll(".faq-question");
-console.log("Найдено вопросов FAQ:", questions.length);
 
 for (const btn of questions) {
   btn.addEventListener("click", () => {
@@ -259,7 +235,6 @@ for (const btn of questions) {
 
     const isAlreadyOpen = item.classList.contains("active");
 
-    // Закрываем все элементы перед открытием выбранного
     for (const otherBtn of questions) {
       const otherItem = otherBtn.closest(".faq-item");
       if (otherItem) {
@@ -273,7 +248,6 @@ for (const btn of questions) {
       }
     }
 
-    // Открываем выбранный, если он был закрыт
     if (!isAlreadyOpen) {
       item.classList.add("active");
       btn.setAttribute("aria-expanded", "true");
@@ -332,20 +306,11 @@ function renderSlide() {
   const review = reviews[currentIndex];
   if (!review) return;
 
-  if (reviewTextEl) {
-    reviewTextEl.textContent = review.text;
-  }
-  if (authorNameEl) {
-    authorNameEl.textContent = review.author;
-  }
-  if (reviewRoleEl && review.role) {
-    reviewRoleEl.textContent = review.role;
-  }
-  if (reviewAvatarEl) {
-    reviewAvatarEl.textContent = getInitials(review.author);
-  }
+  if (reviewTextEl) reviewTextEl.textContent = review.text;
+  if (authorNameEl) authorNameEl.textContent = review.author;
+  if (reviewRoleEl && review.role) reviewRoleEl.textContent = review.role;
+  if (reviewAvatarEl) reviewAvatarEl.textContent = getInitials(review.author);
   if (ratingEl) {
-    // Без innerHTML: используем textContent и repeat()
     ratingEl.textContent = "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
   }
   if (counterEl) {
@@ -365,15 +330,13 @@ function prevSlide() {
   renderSlide();
 }
 
-  prevBtn.addEventListener("click", prevSlide);
-  nextBtn.addEventListener("click", nextSlide);
+if (prevBtn) prevBtn.addEventListener("click", prevSlide);
+if (nextBtn) nextBtn.addEventListener("click", nextSlide);
 renderSlide();
 
 // ==========================================
-// ЛАБОРАТОРНАЯ №12: МЕТОДЫ МАССИВОВ И ПОРТФОЛИО
+// ПОРТФОЛИО: ПОИСК, ФИЛЬТРАЦИЯ, СОРТИРОВКА
 // ==========================================
-
-// Задание 01. Массив из 12 проектов (по 4 на landing, shop, app; rating 1..5, year — число)
 const projects = [
   { id: 1, title: "Green Leaf Landing", description: "Промо-страница экологического сервиса.", category: "landing", technologies: ["HTML", "CSS"], rating: 5, year: 2025, image: "dog/1.jpg" },
   { id: 2, title: "FitStart Landing", description: "Лендинг фитнес-программы с тарифами.", category: "landing", technologies: ["HTML", "CSS", "JavaScript"], rating: 4, year: 2024, image: "dog/2.jpg" },
@@ -391,30 +354,31 @@ const projects = [
   { id: 12, title: "FocusTimer App", description: "Таймер рабочих сессий и перерывов.", category: "app", technologies: ["CSS", "JavaScript"], rating: 3, year: 2023, image: "dog/12.jpg" }
 ];
 
-// Задание 04. Массив названий всех проектов через map()
-const projectTitles = projects.map((project) => project.title);
-console.log("Названия проектов:", projectTitles);
-
-// Задание 05. Поиск по ID через find() (существующий и отсутствующий ID)
-const existingProject = projects.find((project) => project.id === 5);
-const missingProject = projects.find((project) => project.id === 999);
-console.log("Найден проект id=5:", existingProject);
-console.log("Проект id=999:", missingProject);
-// К missingProject нельзя сразу писать missingProject.title — при undefined будет TypeError
-
-// Задание 06. Проверка технологии через some() и includes()
-const hasReactProject = projects.some((project) => project.technologies.includes("React"));
-const hasPythonProject = projects.some((project) => project.technologies.includes("Python"));
-console.log("Есть ли проект с React:", hasReactProject);
-console.log("Есть ли проект с Python:", hasPythonProject);
-
-// Состояние приложения (задания 13 и 15)
+let query = "";
 let category = "all";
 let technology = "all";
 let sortBy = "default";
 let limit = 4;
 
-// Задание 07. Создание DOM-карточки без innerHTML
+const searchInput = document.getElementById("project-search");
+const clearSearchBtn = document.getElementById("clear-search");
+
+function searchProjects(items, searchQuery = "") {
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  if (!normalizedQuery) {
+    return items;
+  }
+
+  return items.filter((project) => {
+    const titleMatch = project.title.toLowerCase().includes(normalizedQuery);
+    const descMatch = project.description.toLowerCase().includes(normalizedQuery);
+    const techMatch = project.technologies.some((tech) =>
+      tech.toLowerCase().includes(normalizedQuery)
+    );
+    return titleMatch || descMatch || techMatch;
+  });
+}
+
 function createProjectCard(project) {
   const card = document.createElement("article");
   card.classList.add("project-card");
@@ -454,7 +418,6 @@ function createProjectCard(project) {
   return card;
 }
 
-// Задание 08. Динамический вывод с лимитом
 function renderProjects(items, currentLimit = 4) {
   const listEl = document.getElementById("projects-list");
   if (!listEl) return;
@@ -463,28 +426,20 @@ function renderProjects(items, currentLimit = 4) {
   const visibleItems = items.slice(0, currentLimit);
 
   visibleItems.forEach((project) => {
-    const card = createProjectCard(project);
-    listEl.appendChild(card);
+    listEl.appendChild(createProjectCard(project));
   });
 }
 
-// Задание 09. Фильтрация по категории
 function filterProjects(items, selectedCategory = "all") {
-  if (selectedCategory === "all") {
-    return items;
-  }
+  if (selectedCategory === "all") return items;
   return items.filter((project) => project.category === selectedCategory);
 }
 
-// Задание 10. Фильтрация по технологии
 function filterByTechnology(items, selectedTechnology = "all") {
-  if (selectedTechnology === "all") {
-    return items;
-  }
+  if (selectedTechnology === "all") return items;
   return items.filter((project) => project.technologies.includes(selectedTechnology));
 }
 
-// Задание 11. Сортировка копии массива через Spread + sort()
 function sortProjects(items, mode = "default") {
   const copy = [...items];
 
@@ -507,7 +462,6 @@ function sortProjects(items, mode = "default") {
   }
 }
 
-// Задание 12. Счётчик найденных и отображаемых проектов
 function updateCounter(foundCount) {
   const counterEl = document.getElementById("count");
   if (!counterEl) return;
@@ -516,7 +470,6 @@ function updateCounter(foundCount) {
   counterEl.textContent = `Найдено ${foundCount} из ${projects.length} (показано ${shownCount})`;
 }
 
-// Задание 14. Empty State и скрытие кнопки «Показать ещё»
 function updateEmptyState(filteredItems) {
   const emptyEl = document.getElementById("empty-state");
   const showMoreBtn = document.getElementById("show-more");
@@ -525,16 +478,14 @@ function updateEmptyState(filteredItems) {
   if (emptyEl) {
     emptyEl.classList.toggle("hidden", !isEmpty);
   }
-
   if (showMoreBtn) {
-    const shouldHideBtn = limit >= filteredItems.length;
-    showMoreBtn.classList.toggle("hidden", shouldHideBtn);
+    showMoreBtn.classList.toggle("hidden", limit >= filteredItems.length);
   }
 }
 
-// Задание 15. Единая функция обновления интерфейса
 function updateProjects() {
-  const byCategory = filterProjects(projects, category);
+  const searched = searchProjects(projects, query);
+  const byCategory = filterProjects(searched, category);
   const byTech = filterByTechnology(byCategory, technology);
   const sorted = sortProjects(byTech, sortBy);
 
@@ -543,13 +494,11 @@ function updateProjects() {
   updateEmptyState(sorted);
 }
 
-// Задание 13. Увеличение лимита на 4
 function showMore() {
   limit += 4;
   updateProjects();
 }
 
-// Подключение событий с обновлением общего состояния
 const categoryButtons = document.querySelectorAll(".filter-button");
 const techSelect = document.getElementById("tech");
 const sortSelect = document.getElementById("sort");
@@ -584,253 +533,3 @@ if (sortSelect) {
 
 if (showMoreBtn) {
   showMoreBtn.addEventListener("click", showMore);
-}
-
-// Начальная отрисовка после подключения обработчиков
-updateProjects();
-
-let query = "";
-
-const searchInput = document.getElementById("project-search");
-const clearSearchBtn = document.getElementById("clear-search");
-
-function searchProjects(items, searchQuery = "") {
-  const normalizedQuery = searchQuery.trim().toLowerCase();
-  if (!normalizedQuery) {
-    return items;
-  }
-
-  return items.filter((project) => {
-    const titleMatch = project.title.toLowerCase().includes(normalizedQuery);
-    const descMatch = project.description.toLowerCase().includes(normalizedQuery);
-    const techMatch = project.technologies.some((tech) =>
-      tech.toLowerCase().includes(normalizedQuery)
-    );
-
-    return titleMatch || descMatch || techMatch;
-  });
-}
-
-function updateProjects() {
-  const searched = searchProjects(projects, query);
-  const byCategory = filterProjects(searched, category);
-  const byTech = filterByTechnology(byCategory, technology);
-  const sorted = sortProjects(byTech, sortBy);
-
-  renderProjects(sorted, limit);
-  updateCounter(sorted.length);
-  updateEmptyState(sorted);
-}
-
-if (searchInput) {
-  searchInput.addEventListener("input", () => {
-    query = searchInput.value;
-    limit = 4;
-    updateProjects();
-  });
-}
-
-if (clearSearchBtn && searchInput) {
-  clearSearchBtn.addEventListener("click", () => {
-    searchInput.value = "";
-    query = "";
-    limit = 4;
-    updateProjects();
-  });
-}
-
-const contactForm = document.getElementById("contact-form");
-const nameInput = document.getElementById("contact-name");
-const emailInput = document.getElementById("contact-email");
-const phoneInput = document.getElementById("contact-phone");
-const serviceSelect = document.getElementById("contact-service");
-const messageInput = document.getElementById("contact-message");
-const agreementInput = document.getElementById("contact-agreement");
-
-const nameError = document.getElementById("name-error");
-const emailError = document.getElementById("email-error");
-const phoneError = document.getElementById("phone-error");
-const serviceError = document.getElementById("service-error");
-const messageError = document.getElementById("message-error");
-const agreementError = document.getElementById("agreement-error");
-
-const messageCounter = document.getElementById("message-counter");
-const formStatus = document.getElementById("form-status");
-
-const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u;
-const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const phoneRe = /^\+996\d{9}$/;
-
-function showResult(input, errorEl, message) {
-  if (errorEl) {
-    errorEl.textContent = message;
-  }
-  if (input) {
-    const hasError = message !== "";
-    input.classList.toggle("invalid", hasError);
-    input.classList.toggle("valid", !hasError);
-    input.setAttribute("aria-invalid", String(hasError));
-  }
-  return message === "";
-}
-
-function clearValidationVisuals() {
-  const pairs = [
-    [nameInput, nameError],
-    [emailInput, emailError],
-    [phoneInput, phoneError],
-    [serviceSelect, serviceError],
-    [messageInput, messageError],
-    [agreementInput, agreementError]
-  ];
-
-  pairs.forEach(([input, errorEl]) => {
-    if (errorEl) {
-      errorEl.textContent = "";
-    }
-    if (input) {
-      input.classList.remove("invalid", "valid");
-      input.removeAttribute("aria-invalid");
-    }
-  });
-}
-
-function validateName() {
-  if (!nameInput) return true;
-  const value = nameInput.value.trim();
-
-  if (value.length < 2 || value.length > 50) {
-    return showResult(nameInput, nameError, "Имя должно содержать от 2 до 50 символов.");
-  }
-  if (!nameRe.test(value)) {
-    return showResult(nameInput, nameError, "Допускаются только буквы, пробел и дефис.");
-  }
-  return showResult(nameInput, nameError, "");
-}
-
-function validateEmail() {
-  if (!emailInput) return true;
-  const value = emailInput.value.trim();
-  const valid = emailRe.test(value);
-  return showResult(emailInput, emailError, valid ? "" : "Введите корректный email (например, student@example.com).");
-}
-
-function validatePhone() {
-  if (!phoneInput) return true;
-  const cleaned = phoneInput.value.trim().replace(/[\s()-]/g, "");
-  const valid = phoneRe.test(cleaned);
-  return showResult(phoneInput, phoneError, valid ? "" : "Введите номер в формате +996 (700) 123-456.");
-}
-
-function validateService() {
-  if (!serviceSelect) return true;
-  const valid = serviceSelect.value !== "";
-  return showResult(serviceSelect, serviceError, valid ? "" : "Выберите услугу из списка.");
-}
-
-function validateMessage() {
-  if (!messageInput) return true;
-  const text = messageInput.value.trim();
-  if (text.length < 10 || text.length > 500) {
-    return showResult(messageInput, messageError, "Сообщение должно содержать от 10 до 500 символов.");
-  }
-  return showResult(messageInput, messageError, "");
-}
-
-function validateAgreement() {
-  if (!agreementInput) return true;
-  const valid = agreementInput.checked;
-  return showResult(agreementInput, agreementError, valid ? "" : "Необходимо подтвердить согласие.");
-}
-
-function updateMessageCounter() {
-  if (!messageInput || !messageCounter) return;
-  messageCounter.textContent = `${messageInput.value.length} / 500`;
-}
-
-if (phoneInput) {
-  phoneInput.addEventListener("input", () => {
-    let digits = phoneInput.value.replace(/\D/g, "");
-
-    if (digits.startsWith("996")) {
-      digits = digits.slice(3);
-    }
-    digits = digits.slice(0, 9);
-
-    let formatted = "";
-    if (digits.length > 0) {
-      formatted = `+996 (${digits.slice(0, 3)}`;
-    }
-    if (digits.length > 3) {
-      formatted += `) ${digits.slice(3, 6)}`;
-    }
-    if (digits.length > 6) {
-      formatted += `-${digits.slice(6, 9)}`;
-    }
-
-    phoneInput.value = formatted;
-  });
-}
-
-if (messageInput) {
-  messageInput.addEventListener("input", updateMessageCounter);
-}
-
-if (contactForm) {
-  contactForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const a = validateName();
-    const b = validateEmail();
-    const c = validatePhone();
-    const e = validateService();
-    const f = validateMessage();
-    const g = validateAgreement();
-
-    if (!(a && b && c && e && f && g)) {
-      if (formStatus) {
-        formStatus.textContent = "Проверьте выделенные поля и исправьте ошибки.";
-      }
-      return;
-    }
-
-    const formData = new FormData(contactForm);
-    const data = Object.fromEntries(formData);
-    console.log("Данные формы:", data);
-
-    if (formStatus) {
-      formStatus.textContent = "Заявка успешно отправлена (локальная проверка).";
-    }
-
-    contactForm.reset();
-    clearValidationVisuals();
-    updateMessageCounter();
-  });
-}
-
-const orderButtons = document.querySelectorAll("[data-service]");
-
-orderButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const selectedService = btn.dataset.service || "";
-
-    if (serviceSelect) {
-      serviceSelect.value = selectedService;
-      const optionText = serviceSelect.options[serviceSelect.selectedIndex]?.text || "";
-
-      if (messageInput && optionText) {
-        messageInput.value = `Здравствуйте! Интересует услуга: ${optionText}.`;
-        updateMessageCounter();
-      }
-    }
-
-    if (contactForm) {
-      contactForm.scrollIntoView({ behavior: "smooth" });
-    }
-    if (nameInput) {
-      nameInput.focus({ preventScroll: true });
-    }
-  });
-});
-
-updateProjects();
