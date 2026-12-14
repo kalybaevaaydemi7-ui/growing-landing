@@ -1486,3 +1486,342 @@ body.dark .service-order-btn:active {
     border-color: #1d4ed8;
     color: #ffffff;
 }
+
+/* ==========================================
+   СТРАНИЦА ABOUT.HTML (ЛАБОРАТОРНАЯ №8)
+   ========================================== */
+.about-page .logo {
+    display: inline-flex;
+    align-items: center;
+    font-family: Manrope, sans-serif;
+    font-size: 1.38rem;
+    font-weight: 800;
+    letter-spacing: -.04em;
+    color: var(--ink);
+}
+
+.about-page .menu {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    margin-left: auto;
+}
+
+.about-page .menu a {
+    font-size: .9rem;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.about-page .menu a:hover,
+.about-page .menu a.active-link {
+    color: var(--accent);
+}
+
+.about-page .contact-btn {
+    font-size: .88rem;
+    font-weight: 800;
+    background: var(--accent);
+    color: #fff;
+    padding: .75rem 1.15rem;
+    border-radius: .65rem;
+    white-space: nowrap;
+}
+
+.about-page .contact-btn:hover {
+    background: var(--accent-dark);
+}
+
+.main-container {
+    width: min(960px, 100% - 2rem);
+    margin: 2.5rem auto 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: 0 .5rem 1.5rem rgba(32, 34, 53, 0.04);
+}
+
+.card h2 {
+    font-family: Manrope, sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: -.03em;
+    margin: 0 0 .35rem;
+}
+
+.section-subtitle {
+    margin: 0 0 1.35rem;
+    color: var(--muted);
+    font-size: .92rem;
+}
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    background: linear-gradient(135deg, #f7f4ff 0%, #ffffff 100%);
+}
+
+.profile-info {
+    flex: 1;
+}
+
+.badge {
+    display: inline-block;
+    padding: .35rem .75rem;
+    border-radius: 999px;
+    background: var(--lavender);
+    color: var(--accent-dark);
+    font-size: .74rem;
+    font-weight: 800;
+    letter-spacing: .06em;
+    margin-bottom: .85rem;
+}
+
+.profile-info h1 {
+    font-family: Manrope, sans-serif;
+    font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+    margin: 0 0 .35rem;
+    line-height: 1.15;
+}
+
+.profession {
+    margin: 0 0 1rem;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: .9rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+}
+
+.desc-text {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.profile-avatar {
+    flex-shrink: 0;
+}
+
+.info-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.info-table tr {
+    border-bottom: 1px solid var(--border);
+}
+
+.info-table tr:last-child {
+    border-bottom: none;
+}
+
+.info-table td {
+    padding: .8rem .5rem;
+    font-size: .95rem;
+}
+
+.td-title {
+    width: 42%;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.back-wrapper {
+    margin-top: .5rem;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .8rem 1.35rem;
+    border-radius: .7rem;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 700;
+    font-size: .9rem;
+}
+
+.back-btn:hover {
+    background: var(--accent);
+}
+
+body.dark.about-page .logo {
+    color: #f8fafc;
+}
+
+body.dark .card {
+    background: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+    box-shadow: none;
+}
+
+body.dark .profile-card {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+}
+
+body.dark .badge {
+    background: rgba(116, 85, 232, 0.22);
+    color: #c4b5fd;
+}
+
+body.dark .info-table tr {
+    border-bottom-color: #334155;
+}
+
+body.dark .td-title {
+    color: #94a3b8;
+}
+
+body.dark .back-btn {
+    background: var(--accent);
+    color: #fff;
+}
+
+@media (max-width: 48rem) {
+    .profile-card {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        padding: 1.5rem;
+    }
+
+    .card {
+        padding: 1.4rem;
+    }
+
+    .td-title {
+        width: 48%;
+    }
+
+    .about-page .menu {
+        display: none;
+    }
+
+    .about-page .contact-btn {
+        display: none;
+    }
+}
+
+.about-page .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    width: min(960px, 100% - 2rem);
+    margin: 0 auto;
+    padding: 1.25rem 0;
+    background: transparent;
+    border-bottom: 1px solid var(--border);
+}
+
+.about-page .logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    font-family: Manrope, sans-serif;
+    font-size: 1.38rem;
+    font-weight: 800;
+    letter-spacing: -.04em;
+    color: var(--ink);
+}
+
+.about-page .menu {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-left: auto;
+}
+
+.about-page .menu a {
+    font-size: .9rem;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.about-page .menu a:hover,
+.about-page .menu a.active-link {
+    color: var(--accent);
+}
+
+.about-page .contact-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: .88rem;
+    font-weight: 800;
+    background: var(--accent);
+    color: #fff;
+    padding: .75rem 1.15rem;
+    border-radius: .65rem;
+    white-space: nowrap;
+}
+
+.about-page .contact-btn:hover {
+    background: var(--accent-dark);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.form-status {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.65rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 3px solid #c7d2fe;
+    border-top-color: #7c3aed;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loading {
+    color: #6d28d9;
+    background: #ede9fe;
+}
+
+.success {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.error {
+    color: #b91c1c;
+    background: #fee2e2;
+}

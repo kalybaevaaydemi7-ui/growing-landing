@@ -80,6 +80,179 @@ for (let i = developer.skills.length - 1; i >= 0; i--) {
   console.log(developer.skills[i]);
 }
 
+// ==========================================
+// ЛОГИКА ДЛЯ СТРАНИЦЫ ABOUT.HTML (ЛАБ №8)
+// ==========================================
+(function initAboutLab8() {
+  const projectSelect = document.getElementById("projectType");
+  if (!projectSelect) return;
+
+  // 1. Статус разработчика и проверка возраста (if...else)
+  const projectsCount = Number(document.getElementById("s1-projects")?.textContent) || 6;
+  const experienceMonths = Number(document.getElementById("s1-experience")?.textContent) || 2;
+  const age = Number(document.getElementById("s1-age")?.textContent) || 17;
+
+  let levelText = "Начинающий разработчик";
+  let levelColor = "#12d97f";
+  if (projectsCount >= 10 && experienceMonths >= 6) {
+    levelText = "Уверенный разработчик";
+    levelColor = "#38bdf8";
+  } else if (projectsCount >= 4) {
+    levelText = "Junior-разработчик";
+    levelColor = "#60a5fa";
+  }
+
+  const isAdult = age >= 18;
+  const ageStatusText = isAdult ? "Совершеннолетний" : "Несовершеннолетний";
+  const juniorEligible = isAdult && (projectsCount >= 5 || experienceMonths >= 3);
+  const juniorText = juniorEligible ? "Может претендовать на Junior" : "Не может претендовать на Junior";
+  const juniorColor = juniorEligible ? "#16a34a" : "#c92020";
+
+  const s1LevelEl = document.getElementById("s1-level");
+  if (s1LevelEl) {
+    s1LevelEl.textContent = levelText;
+    s1LevelEl.style.color = levelColor;
+  }
+
+  const s1AgeStatusEl = document.getElementById("s1-age-status");
+  if (s1AgeStatusEl) {
+    s1AgeStatusEl.textContent = ageStatusText;
+  }
+
+  const s1JuniorEl = document.getElementById("s1-junior");
+  if (s1JuniorEl) {
+    s1JuniorEl.textContent = juniorText;
+    s1JuniorEl.style.color = juniorColor;
+  }
+
+  // 2. Доступ и стоимость услуг (&&, ||, ! и расчёт скидки)
+  const roleText = (document.getElementById("s2-role")?.textContent || "student").trim().toLowerCase();
+  const registeredText = (document.getElementById("s2-registered")?.textContent || "Да").trim().toLowerCase();
+  const isRegistered = registeredText === "да" || registeredText === "yes" || registeredText === "true";
+
+  const basePrice = parseInt(document.getElementById("s2-base-price")?.textContent || "25000", 10) || 25000;
+  const accessAllowed = isRegistered && (isAdult || roleText === "student");
+
+  let discountPercent = 0;
+  if (roleText === "student") {
+    discountPercent = 15;
+  } else if (!isAdult) {
+    discountPercent = 10;
+  }
+
+  const finalPrice = Math.round(basePrice * (1 - discountPercent / 100));
+
+  const s2AccessEl = document.getElementById("s2-access");
+  if (s2AccessEl) {
+    if (!isRegistered) {
+      s2AccessEl.textContent = "Доступ ограничен (требуется регистрация)";
+      s2AccessEl.style.color = "#ef4444";
+    } else if (!isAdult && roleText !== "student") {
+      s2AccessEl.textContent = "Доступ запрещён (только с 18 лет или для студентов)";
+      s2AccessEl.style.color = "#ff0000";
+    } else {
+      s2AccessEl.textContent = "Доступ разрешён";
+      s2AccessEl.style.color = "#16a34a";
+    }
+  }
+
+  const s2DiscountEl = document.getElementById("s2-discount");
+  if (s2DiscountEl) {
+    s2DiscountEl.textContent = `${discountPercent}%`;
+  }
+
+  const s2TotalPriceEl = document.getElementById("s2-total-price");
+  if (s2TotalPriceEl) {
+    s2TotalPriceEl.textContent = `${finalPrice} сом`;
+  }
+
+  // 3 и 4. Категория через switch + итоговая карточка через тернарный оператор (? :)
+  function updateCategoryAndSummary() {
+    const type = projectSelect.value;
+
+    let catTitle = "Веб-сайт";
+    let catDesc = "Создание сайтов и веб-приложений";
+    let catExample = "Лендинг-портфолио или промо-сайт";
+
+    switch (type) {
+      case "web":
+        catTitle = "Веб-сайт";
+        catDesc = "Создание сайтов и веб-приложений";
+        catExample = "Адаптивный сайт-портфолио";
+        break;
+      case "mobile":
+        catTitle = "Мобильное приложение";
+        catDesc = "Приложения для смартфонов и планшетов";
+        catExample = "Трекер задач или учебное приложение";
+        break;
+      case "game":
+        catTitle = "Игра";
+        catDesc = "Интерактивные игры с логикой и уровнями";
+        catExample = "2D-аркада или мини-игра в браузере";
+        break;
+      case "design":
+        catTitle = "UX/UI дизайн";
+        catDesc = "Проектирование интерфейсов и визуальных макетов";
+        catExample = "Макеты сайта и карточек товаров в Figma";
+        break;
+      default:
+        catTitle = "Другое";
+        catDesc = "Индивидуальная задача под ваши требования";
+        catExample = "Скрипт, автоматизация или прототип";
+        break;
+    }
+
+    const s3Title = document.getElementById("s3-title");
+    const s3Desc = document.getElementById("s3-desc");
+    const s3Example = document.getElementById("s3-example");
+    if (s3Title) s3Title.textContent = catTitle;
+    if (s3Desc) s3Desc.textContent = catDesc;
+    if (s3Example) s3Example.textContent = catExample;
+
+    const studentName = document.getElementById("student-name")?.textContent.trim() || "Айдеми";
+    const fName = document.getElementById("f-name");
+    const fAge = document.getElementById("f-age");
+    const fAgeStatus = document.getElementById("f-age-status");
+    const fProjects = document.getElementById("f-projects");
+    const fExperience = document.getElementById("f-experience");
+    const fLevel = document.getElementById("f-level");
+    const fJunior = document.getElementById("f-junior");
+    const fCatTitle = document.getElementById("f-cat-title");
+    const fCatDesc = document.getElementById("f-cat-desc");
+    const fAccess = document.getElementById("f-access");
+    const fTotal = document.getElementById("f-total");
+    const fStatus = document.getElementById("f-project-status");
+
+    if (fName) fName.textContent = studentName;
+    if (fAge) fAge.textContent = `${age} ${age % 10 === 1 && age % 100 !== 11 ? "год" : [2, 3, 4].includes(age % 10) && ![12, 13, 14].includes(age % 100) ? "года" : "лет"}`;
+    if (fAgeStatus) {
+      fAgeStatus.textContent = isAdult ? "Совершеннолетний" : "Несовершеннолетний";
+      fAgeStatus.style.color = isAdult ? "#38bdf8" : "#fbbf24";
+    }
+    if (fProjects) fProjects.textContent = String(projectsCount);
+    if (fExperience) fExperience.textContent = `${experienceMonths} мес.`;
+    if (fLevel) fLevel.textContent = levelText;
+    if (fJunior) {
+      fJunior.textContent = juniorEligible ? "Junior доступен" : "Junior пока недоступен";
+      fJunior.style.color = juniorEligible ? "#4ade80" : "#f87171";
+    }
+    if (fCatTitle) fCatTitle.textContent = catTitle;
+    if (fCatDesc) fCatDesc.textContent = catDesc;
+    if (fAccess) {
+      fAccess.textContent = accessAllowed ? "Разрешён" : "Ограничен";
+      fAccess.style.color = accessAllowed ? "#4ade80" : "#f87171";
+    }
+    if (fTotal) fTotal.textContent = `${finalPrice} сом`;
+    if (fStatus) {
+      const isReady = accessAllowed && catTitle.length > 0;
+      fStatus.textContent = isReady ? "Готово к работе" : "Требует уточнения";
+    }
+  }
+
+  projectSelect.addEventListener("change", updateCategoryAndSummary);
+  updateCategoryAndSummary();
+})();
+
 function sayHello() {
   console.log("Привет, Growing Landing!");
 }
@@ -817,3 +990,316 @@ orderButtons.forEach((btn) => {
     }
   });
 });
+
+// ЛАБ №14 — ЗАДАНИЕ 01. Работа с JSON
+const jsonProjects = JSON.stringify(projects);
+const restoredProjects = JSON.parse(jsonProjects);
+console.log("Lab 14 JSON typeof:", typeof jsonProjects, "| restored length:", restoredProjects.length);
+
+// ЛАБ №14 — ЗАДАНИЕ 03. Сохранение темы в localStorage
+function applyLab14Theme(dark) {
+  document.body.classList.toggle("dark", dark);
+  if (typeof themeBtn !== "undefined" && themeBtn) {
+    themeBtn.textContent = dark ? "☀" : "☾";
+    themeBtn.setAttribute("aria-pressed", String(dark));
+    themeBtn.setAttribute(
+      "aria-label",
+      dark ? "Переключить на светлую тему" : "Переключить на тёмную тему"
+    );
+  }
+}
+
+applyLab14Theme(localStorage.getItem("theme") === "dark");
+
+if (typeof themeBtn !== "undefined" && themeBtn) {
+  themeBtn.addEventListener("click", () => {
+    const dark = !document.body.classList.contains("dark");
+    applyLab14Theme(dark);
+    localStorage.setItem("theme", dark ? "dark" : "light");
+  });
+}
+
+// ЛАБ №14 — ЗАДАНИЕ 04. Сохранение фильтров и сортировки
+const LAB14_FILTERS_KEY = "filters";
+
+function saveLab14Filters() {
+  localStorage.setItem(
+    LAB14_FILTERS_KEY,
+    JSON.stringify({
+      category,
+      technology,
+      sortBy
+    })
+  );
+}
+
+(function restoreLab14Filters() {
+  const saved = JSON.parse(localStorage.getItem(LAB14_FILTERS_KEY) ?? "{}");
+  if (typeof saved.category === "string" && saved.category) {
+    category = saved.category;
+  }
+  if (typeof saved.technology === "string" && saved.technology) {
+    technology = saved.technology;
+  }
+  if (typeof saved.sortBy === "string" && saved.sortBy) {
+    sortBy = saved.sortBy;
+  }
+
+  if (typeof categoryButtons !== "undefined") {
+    categoryButtons.forEach((b) => {
+      const active = (b.dataset.category || "all") === category;
+      b.classList.toggle("is-selected", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+  }
+  if (typeof techSelect !== "undefined" && techSelect) {
+    techSelect.value = technology;
+  }
+  if (typeof sortSelect !== "undefined" && sortSelect) {
+    sortSelect.value = sortBy;
+  }
+})();
+
+if (typeof categoryButtons !== "undefined") {
+  categoryButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      saveLab14Filters();
+    });
+  });
+}
+
+if (typeof techSelect !== "undefined" && techSelect) {
+  techSelect.addEventListener("change", saveLab14Filters);
+}
+
+if (typeof sortSelect !== "undefined" && sortSelect) {
+  sortSelect.addEventListener("change", saveLab14Filters);
+}
+
+// ЛАБ №14 — ЗАДАНИЕ 05. Черновик сообщения
+if (typeof messageInput !== "undefined" && messageInput) {
+  messageInput.value = localStorage.getItem("draft") ?? "";
+  if (typeof updateMessageCounter === "function") {
+    updateMessageCounter();
+  }
+
+  messageInput.addEventListener("input", () => {
+    localStorage.setItem("draft", messageInput.value);
+  });
+}
+
+// ЛАБ №14 — ЗАДАНИЕ 06. Счётчик загрузок в sessionStorage
+const lab14Visits = Number(sessionStorage.getItem("visits") ?? 0) + 1;
+sessionStorage.setItem("visits", String(lab14Visits));
+const lab14VisitsEl = document.querySelector("#session-visits");
+if (lab14VisitsEl) {
+  lab14VisitsEl.textContent = String(lab14Visits);
+}
+
+// ЛАБ №14 — ЗАДАНИЯ 07 и 08. Избранные проекты и фильтр
+const LAB14_FAV_KEY = "favorites";
+let favorites = JSON.parse(localStorage.getItem(LAB14_FAV_KEY) ?? "[]");
+let onlyFavorites = false;
+
+function updateLab14FavCounter() {
+  const favCountEl = document.querySelector("#fav-count");
+  if (favCountEl) {
+    favCountEl.textContent = String(favorites.length);
+  }
+}
+
+function toggleFavorite(id) {
+  if (favorites.includes(id)) {
+    favorites = favorites.filter((item) => item !== id);
+  } else {
+    favorites.push(id);
+  }
+  localStorage.setItem(LAB14_FAV_KEY, JSON.stringify(favorites));
+  updateLab14FavCounter();
+  updateProjects();
+}
+
+function filterFavorites(items) {
+  return onlyFavorites ? items.filter((p) => favorites.includes(p.id)) : items;
+}
+
+const _origCreateProjectCard = createProjectCard;
+createProjectCard = function (project) {
+  const card = _origCreateProjectCard(project);
+  const heartBtn = document.createElement("button");
+  heartBtn.type = "button";
+  heartBtn.className = "fav-btn";
+  const isFav = favorites.includes(project.id);
+  heartBtn.classList.toggle("active", isFav);
+  heartBtn.textContent = isFav ? "♥" : "♡";
+  heartBtn.setAttribute("aria-pressed", String(isFav));
+  heartBtn.setAttribute("aria-label", "Избранное");
+  heartBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    toggleFavorite(project.id);
+  });
+  card.appendChild(heartBtn);
+  return card;
+};
+
+updateProjects = function () {
+  const searched = searchProjects(projects, query);
+  const byCategory = filterProjects(searched, category);
+  const byTech = filterByTechnology(byCategory, technology);
+  const byFav = filterFavorites(byTech);
+  const sorted = sortProjects(byFav, sortBy);
+
+  renderProjects(sorted, limit);
+  updateCounter(sorted.length);
+  updateEmptyState(sorted);
+  updateLab14FavCounter();
+};
+
+const favOnlyBtn = document.querySelector("#fav-only-btn");
+if (favOnlyBtn) {
+  favOnlyBtn.addEventListener("click", () => {
+    onlyFavorites = !onlyFavorites;
+    favOnlyBtn.classList.toggle("is-selected", onlyFavorites);
+    favOnlyBtn.setAttribute("aria-pressed", String(onlyFavorites));
+    limit = 4;
+    updateProjects();
+  });
+}
+
+updateLab14FavCounter();
+updateProjects();
+
+// ЛАБ №14 — ЗАДАНИЯ 09 и 10. Автослайдер и таймер
+const lab14ReviewsSlider = document.querySelector(".reviews-slider") || document.querySelector("#reviews");
+let sliderIntervalId = null;
+
+function startSlider() {
+  if (sliderIntervalId !== null) return;
+  sliderIntervalId = setInterval(nextSlide, 5000);
+}
+
+function stopSlider() {
+  clearInterval(sliderIntervalId);
+  sliderIntervalId = null;
+}
+
+if (lab14ReviewsSlider) {
+  lab14ReviewsSlider.addEventListener("mouseenter", stopSlider);
+  lab14ReviewsSlider.addEventListener("mouseleave", startSlider);
+}
+
+startSlider();
+
+// ЛАБ №14 — ЗАДАНИЕ 11. Debounce (300 мс) для поиска
+function debounce(fn, delay = 300) {
+  let timerId;
+  return (...args) => {
+    clearTimeout(timerId);
+    timerId = setTimeout(() => fn(...args), delay);
+  };
+}
+
+if (typeof searchInput !== "undefined" && searchInput) {
+  const delayedUpdateProjects = debounce(() => {
+    updateProjects();
+  }, 300);
+
+  searchInput.addEventListener("input", () => {
+    query = searchInput.value;
+    limit = 4;
+    if (query.trim() === "") {
+      updateProjects();
+    } else {
+      delayedUpdateProjects();
+    }
+  });
+}
+
+// ЛАБ №14 — ЗАДАНИЯ 12, 13 и 14. Promise, async/await и состояния формы
+function sendForm(success = true) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (success) {
+        resolve("Заявка успешно отправлена!");
+      } else {
+        reject(new Error("Ошибка отправки. Попробуйте ещё раз."));
+      }
+    }, 1500);
+  });
+}
+
+sendForm(true)
+  .then((res) => console.log("[Lab 14 Promise success]:", res))
+  .catch((err) => console.error("[Lab 14 Promise error]:", err.message))
+  .finally(() => console.log("[Lab 14 Promise finally]: сценарий true завершён"));
+
+sendForm(false)
+  .then((res) => console.log("[Lab 14 Promise success]:", res))
+  .catch((err) => console.warn("[Lab 14 Promise expected error]:", err.message))
+  .finally(() => console.log("[Lab 14 Promise finally]: сценарий false завершён"));
+
+const lab14StatusBox = document.querySelector("#form-status");
+const lab14Spinner = lab14StatusBox ? lab14StatusBox.querySelector(".spinner") : null;
+const lab14StatusText = document.querySelector("#status-text");
+const lab14SendBtn = document.querySelector("#send-btn");
+
+function setState(type, message = "") {
+  if (!lab14StatusBox || !lab14SendBtn) return;
+  lab14StatusBox.classList.remove("loading", "success", "error");
+  lab14StatusBox.classList.add(type);
+  lab14StatusBox.hidden = false;
+  if (lab14Spinner) {
+    lab14Spinner.hidden = type !== "loading";
+  }
+  if (lab14StatusText) {
+    lab14StatusText.textContent = message;
+  } else {
+    lab14StatusBox.textContent = message;
+  }
+  lab14SendBtn.disabled = type === "loading";
+}
+
+let lab14Sending = false;
+
+if (typeof contactForm !== "undefined" && contactForm) {
+  contactForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (lab14Sending) return;
+
+    const checks = [
+      validateName(),
+      validateEmail(),
+      validatePhone(),
+      validateService(),
+      validateMessage(),
+      validateAgreement()
+    ];
+
+    if (!checks.every(Boolean)) {
+      setState("error", "Проверьте выделенные поля и исправьте ошибки.");
+      return;
+    }
+
+    const data = Object.fromEntries(new FormData(contactForm));
+    lab14Sending = true;
+    setState("loading", "Отправляем...");
+
+    try {
+      const result = await sendForm(Math.random() > 0.3);
+      contactForm.reset();
+      clearValidationVisuals();
+      updateMessageCounter();
+      localStorage.removeItem("draft");
+      setState("success", result);
+      console.log("Отправленные данные формы:", data);
+    } catch (err) {
+      setState("error", err.message);
+    } finally {
+      lab14Sending = false;
+      if (lab14SendBtn) {
+        lab14SendBtn.disabled = false;
+      }
+    }
+  });
+}
+
