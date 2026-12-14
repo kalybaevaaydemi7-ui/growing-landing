@@ -12,9 +12,9 @@ const developer = {
   },
   skills: ["HTML", "CSS", "JavaScript", "Git", "Figma"],
   services: [
-    { icon: "◈", title: "Лендинги", description: "Современные одностраничные сайты с понятной структурой." },
-    { icon: "▦", title: "Адаптивная вёрстка", description: "Аккуратные интерфейсы для телефона, планшета и компьютера." },
-    { icon: "⌘", title: "Интерактивность", description: "Кнопки, формы и динамические элементы — скоро на JavaScript." }
+    { icon: "◈", title: "Лендинги", description: "Современные одностраничные сайты с понятной структурой.", serviceKey: "заказать" },
+    { icon: "▦", title: "Адаптивная вёрстка", description: "Аккуратные интерфейсы для телефона, планшета и компьютера.", serviceKey: "заказать" },
+    { icon: "⌘", title: "Интерактивность", description: "Кнопки, формы и динамические элементы — скоро на JavaScript.", serviceKey: "заказать" }
   ]
 };
 
@@ -180,11 +180,19 @@ function createServiceCard(service, index) {
   arrow.classList.add("card-arrow");
   arrow.textContent = "↗";
 
+  const orderBtn = document.createElement("button");
+  orderBtn.type = "button";
+  orderBtn.classList.add("button", "button-outline", "service-order-btn");
+  orderBtn.dataset.service = service.serviceKey;
+  orderBtn.textContent = "Заказать";
+    
+
   card.appendChild(icon);
   card.appendChild(number);
   card.appendChild(title);
   card.appendChild(desc);
   card.appendChild(arrow);
+  card.appendChild(orderBtn);
 
   return card;
 }
@@ -334,16 +342,30 @@ if (prevBtn) prevBtn.addEventListener("click", prevSlide);
 if (nextBtn) nextBtn.addEventListener("click", nextSlide);
 renderSlide();
 
+// --- 4. ПРИВЕТСТВИЕ ПОСЕТИТЕЛЯ ---
+const visitorNameInput = document.getElementById("visitor-name");
+const greetButton = document.getElementById("greet-button");
+const greetingMessage = document.getElementById("greeting-message");
+
+if (greetButton && visitorNameInput && greetingMessage) {
+  greetButton.addEventListener("click", () => {
+    const cleanName = visitorNameInput.value.trim();
+    greetingMessage.textContent = cleanName
+      ? `Привет, ${cleanName}! Рады видеть тебя в Growing Landing 👋`
+      : "Привет, будущий разработчик! 👋";
+  });
+}
+
 // ==========================================
 // ПОРТФОЛИО: ПОИСК, ФИЛЬТРАЦИЯ, СОРТИРОВКА
 // ==========================================
 const projects = [
   { id: 1, title: "Green Leaf Landing", description: "Промо-страница экологического сервиса.", category: "landing", technologies: ["HTML", "CSS"], rating: 5, year: 2025, image: "dog/1.jpg" },
   { id: 2, title: "FitStart Landing", description: "Лендинг фитнес-программы с тарифами.", category: "landing", technologies: ["HTML", "CSS", "JavaScript"], rating: 4, year: 2024, image: "dog/2.jpg" },
-  { id: 3, title: "EduCourse Landing", description: "Презентация курса по веб-вёрстке.", category: "landing", technologies: ["HTML", "CSS"], rating: 5, year: 2026, image: "dog/dog.3.jpg" },
+  { id: 3, title: "EduCourse Landing", description: "Презентация курса по веб-вёрстке.", category: "landing", technologies: ["HTML", "CSS"], rating: 5, year: 2026, image: "dog/3.1.jpg" },
   { id: 4, title: "TravelRoute Landing", description: "Лендинг маршрутов по горным тропам.", category: "landing", technologies: ["HTML", "JavaScript"], rating: 3, year: 2023, image: "dog/4.jpg" },
 
-  { id: 5, title: "BookShelf Shop", description: "Каталог книг с фильтрами и корзиной.", category: "shop", technologies: ["HTML", "CSS", "JavaScript"], rating: 5, year: 2025, image: "dog/5.img.jpg" },
+  { id: 5, title: "BookShelf Shop", description: "Каталог книг с фильтрами и корзиной.", category: "shop", technologies: ["HTML", "CSS", "JavaScript"], rating: 5, year: 2025, image: "dog/5.jpg" },
   { id: 6, title: "TeaHouse Shop", description: "Магазин сортового чая и посуды.", category: "shop", technologies: ["HTML", "CSS"], rating: 4, year: 2024, image: "dog/6.jpg" },
   { id: 7, title: "GearHub Shop", description: "Витрина товаров для активного отдыха.", category: "shop", technologies: ["HTML", "CSS", "JavaScript", "React"], rating: 5, year: 2026, image: "dog/7.jpg" },
   { id: 8, title: "CraftBox Shop", description: "Магазин подарочных наборов ручной работы.", category: "shop", technologies: ["CSS", "JavaScript"], rating: 3, year: 2023, image: "dog/8.jpg" },
@@ -533,3 +555,219 @@ if (sortSelect) {
 
 if (showMoreBtn) {
   showMoreBtn.addEventListener("click", showMore);
+}
+
+if (searchInput) {
+  searchInput.addEventListener("input", () => {
+    query = searchInput.value;
+    limit = 4;
+    updateProjects();
+  });
+}
+
+if (clearSearchBtn && searchInput) {
+  clearSearchBtn.addEventListener("click", () => {
+    searchInput.value = "";
+    query = "";
+    limit = 4;
+    updateProjects();
+  });
+}
+
+// ==========================================
+// ФОРМА ОБРАТНОЙ СВЯЗИ, ВАЛИДАЦИЯ И МАСКА +996
+// ==========================================
+const contactForm = document.getElementById("contact-form");
+const nameInput = document.getElementById("contact-name");
+const emailInput = document.getElementById("contact-email");
+const phoneInput = document.getElementById("contact-phone");
+const serviceSelect = document.getElementById("contact-service");
+const messageInput = document.getElementById("contact-message");
+const agreementInput = document.getElementById("contact-agreement");
+
+const nameError = document.getElementById("name-error");
+const emailError = document.getElementById("email-error");
+const phoneError = document.getElementById("phone-error");
+const serviceError = document.getElementById("service-error");
+const messageError = document.getElementById("message-error");
+const agreementError = document.getElementById("agreement-error");
+
+const messageCounter = document.getElementById("message-counter");
+const formStatus = document.getElementById("form-status") || document.getElementById("form-feedback");
+
+const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u;
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const phoneRe = /^\+996\d{9}$/;
+
+function showResult(input, errorEl, message) {
+  if (errorEl) {
+    errorEl.textContent = message;
+  }
+  if (input) {
+    const hasError = message !== "";
+    input.classList.toggle("invalid", hasError);
+    input.classList.toggle("valid", !hasError);
+    input.setAttribute("aria-invalid", String(hasError));
+  }
+  return message === "";
+}
+
+function clearValidationVisuals() {
+  const pairs = [
+    [nameInput, nameError],
+    [emailInput, emailError],
+    [phoneInput, phoneError],
+    [serviceSelect, serviceError],
+    [messageInput, messageError],
+    [agreementInput, agreementError]
+  ];
+
+  pairs.forEach(([input, errorEl]) => {
+    if (errorEl) errorEl.textContent = "";
+    if (input) {
+      input.classList.remove("invalid", "valid");
+      input.removeAttribute("aria-invalid");
+    }
+  });
+}
+
+function validateName() {
+  if (!nameInput) return true;
+  const value = nameInput.value.trim();
+
+  if (value.length < 2 || value.length > 50) {
+    return showResult(nameInput, nameError, "Имя должно содержать от 2 до 50 символов.");
+  }
+  if (!nameRe.test(value)) {
+    return showResult(nameInput, nameError, "Допускаются только буквы, пробел и дефис.");
+  }
+  return showResult(nameInput, nameError, "");
+}
+
+function validateEmail() {
+  if (!emailInput) return true;
+  const value = emailInput.value.trim();
+  const valid = emailRe.test(value);
+  return showResult(emailInput, emailError, valid ? "" : "Введите корректный email (например, student@example.com).");
+}
+
+function validatePhone() {
+  if (!phoneInput) return true;
+  const cleaned = phoneInput.value.trim().replace(/[\s()-]/g, "");
+  const valid = phoneRe.test(cleaned);
+  return showResult(phoneInput, phoneError, valid ? "" : "Введите номер в формате +996 (700) 123-456.");
+}
+
+function validateService() {
+  if (!serviceSelect) return true;
+  const valid = serviceSelect.value !== "";
+  return showResult(serviceSelect, serviceError, valid ? "" : "Выберите услугу из списка.");
+}
+
+function validateMessage() {
+  if (!messageInput) return true;
+  const text = messageInput.value.trim();
+  if (text.length < 10 || text.length > 500) {
+    return showResult(messageInput, messageError, "Сообщение должно содержать от 10 до 500 символов.");
+  }
+  return showResult(messageInput, messageError, "");
+}
+
+function validateAgreement() {
+  if (!agreementInput) return true;
+  const valid = agreementInput.checked;
+  return showResult(agreementInput, agreementError, valid ? "" : "Необходимо подтвердить согласие.");
+}
+
+function updateMessageCounter() {
+  if (!messageInput || !messageCounter) return;
+  messageCounter.textContent = `${messageInput.value.length} / 500`;
+}
+
+if (phoneInput) {
+  phoneInput.addEventListener("input", () => {
+    let digits = phoneInput.value.replace(/\D/g, "");
+
+    if (digits.startsWith("996")) {
+      digits = digits.slice(3);
+    }
+    digits = digits.slice(0, 9);
+
+    let formatted = "";
+    if (digits.length > 0) {
+      formatted = `+996 (${digits.slice(0, 3)}`;
+    }
+    if (digits.length > 3) {
+      formatted += `) ${digits.slice(3, 6)}`;
+    }
+    if (digits.length > 6) {
+      formatted += `-${digits.slice(6, 9)}`;
+    }
+
+    phoneInput.value = formatted;
+  });
+}
+
+if (messageInput) {
+  messageInput.addEventListener("input", updateMessageCounter);
+}
+
+if (contactForm) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const a = validateName();
+    const b = validateEmail();
+    const c = validatePhone();
+    const e = validateService();
+    const f = validateMessage();
+    const g = validateAgreement();
+
+    if (!(a && b && c && e && f && g)) {
+      if (formStatus) {
+        formStatus.textContent = "Проверьте выделенные поля и исправьте ошибки.";
+      }
+      return;
+    }
+
+    const formData = new FormData(contactForm);
+    const data = Object.fromEntries(formData);
+    console.log("Данные формы:", data);
+
+    if (formStatus) {
+      formStatus.textContent = "Заявка успешно отправлена (локальная проверка).";
+    }
+
+    contactForm.reset();
+    clearValidationVisuals();
+    updateMessageCounter();
+  });
+}
+
+const orderButtons = document.querySelectorAll("[data-service]");
+
+orderButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const selectedService = btn.dataset.service || "";
+
+    if (serviceSelect) {
+      serviceSelect.value = selectedService;
+      const optionText = serviceSelect.options[serviceSelect.selectedIndex]?.text || "";
+
+      if (messageInput && optionText) {
+        messageInput.value = `Здравствуйте! Интересует услуга: ${optionText}.`;
+        updateMessageCounter();
+      }
+    }
+
+    if (contactForm) {
+      contactForm.scrollIntoView({ behavior: "smooth" });
+    }
+    if (nameInput) {
+      nameInput.focus({ preventScroll: true });
+    }
+  });
+});
+
+updateMessageCounter();
+updateProjects();
