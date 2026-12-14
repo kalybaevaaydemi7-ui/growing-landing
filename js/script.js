@@ -12,9 +12,9 @@ const developer = {
   },
   skills: ["HTML", "CSS", "JavaScript", "Git", "Figma"],
   services: [
-    { icon: "◈", title: "Лендинги", description: "Современные одностраничные сайты с понятной структурой.", serviceKey: "заказать" },
-    { icon: "▦", title: "Адаптивная вёрстка", description: "Аккуратные интерфейсы для телефона, планшета и компьютера.", serviceKey: "заказать" },
-    { icon: "⌘", title: "Интерактивность", description: "Кнопки, формы и динамические элементы — скоро на JavaScript.", serviceKey: "заказать" }
+    { icon: "◈", title: "Лендинги", description: "Современные одностраничные сайты с понятной структурой.", serviceKey: "landing" },
+    { icon: "▦", title: "Адаптивная вёрстка", description: "Аккуратные интерфейсы для телефона, планшета и компьютера.", serviceKey: "landing" },
+    { icon: "⌘", title: "Интерактивность", description: "Кнопки, формы и динамические элементы — скоро на JavaScript.", serviceKey: "app" }
   ]
 };
 
@@ -32,7 +32,7 @@ developer.contacts["telegram"] = "@student_demo";
 developer.services.push({
   icon: "⚙",
   title: "Веб-приложения",
-  description: "Разрабатываю интерактивные веб-приложения под ваши задачи."
+  description: "Разрабатываю интерактивные веб-приложения под ваши задачи.", serviceKey: "app"
 });
 
 const removedSkill = developer.skills.pop();
@@ -771,3 +771,49 @@ orderButtons.forEach((btn) => {
 
 updateMessageCounter();
 updateProjects();
+
+const orderButton = document.querySelectorAll("[data-service]");
+
+orderButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const rawService = (btn.dataset.service || "").trim().toLowerCase();
+    const cardTitle = btn.closest(".service-card")?.querySelector("h3")?.textContent?.trim() || "";
+
+    let matchedValue = "";
+    if (serviceSelect) {
+      const options = Array.from(serviceSelect.options);
+      const exactMatch = options.find((opt) => opt.value.toLowerCase() === rawService);
+      if (exactMatch) {
+        matchedValue = exactMatch.value;
+      } else if (rawService.includes("land") || cardTitle.toLowerCase().includes("лендинг") || cardTitle.toLowerCase().includes("вёрст")) {
+        matchedValue = "landing";
+      } else if (rawService.includes("shop") || cardTitle.toLowerCase().includes("магазин")) {
+        matchedValue = "shop";
+      } else if (rawService.includes("app") || cardTitle.toLowerCase().includes("приложен") || cardTitle.toLowerCase().includes("интерактив")) {
+        matchedValue = "app";
+      }
+
+      serviceSelect.value = matchedValue;
+      serviceSelect.dispatchEvent(new Event("change", { bubbles: true }));
+      if (typeof validateService === "function") {
+        validateService();
+      }
+    }
+
+    const serviceLabel = cardTitle || serviceSelect?.options[serviceSelect.selectedIndex]?.text?.trim() || "услугу";
+    if (messageInput) {
+      const formattedService = serviceLabel
+        ? serviceLabel.charAt(0).toLowerCase() + serviceLabel.slice(1)
+        : "услугу";
+      messageInput.value = `Здравствуйте, хочу заказать ${formattedService}`;
+      updateMessageCounter();
+    }
+
+    if (contactForm) {
+      contactForm.scrollIntoView({ behavior: "smooth" });
+    }
+    if (nameInput) {
+      nameInput.focus({ preventScroll: true });
+    }
+  });
+});
