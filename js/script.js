@@ -382,30 +382,6 @@ function renderServices(services) {
 renderSkills(developer.skills);
 renderServices(developer.services);
 
-// --- 1. ПЕРЕКЛЮЧЕНИЕ ТЕМЫ ---
-const themeBtn = document.querySelector("#theme-toggle") || document.querySelector(".theme-toggle");
-
-function updateThemeButton() {
-  if (!themeBtn) return;
-  const isDark = document.body.classList.contains("dark");
-
-  themeBtn.textContent = isDark ? "☀️" : "☾";
-  themeBtn.setAttribute("aria-pressed", String(isDark));
-  themeBtn.setAttribute(
-    "aria-label",
-    isDark ? "Переключить на светлую тему" : "Переключить на тёмную тему"
-  );
-}
-
-if (themeBtn) {
-  updateThemeButton();
-  themeBtn.addEventListener("click", (event) => {
-    console.log("Тип события:", event.type, "| Элемент:", event.target);
-    document.body.classList.toggle("dark");
-    updateThemeButton();
-  });
-}
-
 // --- 2. FAQ-АККОРДЕОН ---
 const questions = document.querySelectorAll(".faq-question");
 
@@ -997,25 +973,32 @@ const restoredProjects = JSON.parse(jsonProjects);
 console.log("Lab 14 JSON typeof:", typeof jsonProjects, "| restored length:", restoredProjects.length);
 
 // ЛАБ №14 — ЗАДАНИЕ 03. Сохранение темы в localStorage
-function applyLab14Theme(dark) {
-  document.body.classList.toggle("dark", dark);
-  if (typeof themeBtn !== "undefined" && themeBtn) {
-    themeBtn.textContent = dark ? "☀" : "☾";
-    themeBtn.setAttribute("aria-pressed", String(dark));
-    themeBtn.setAttribute(
-      "aria-label",
-      dark ? "Переключить на светлую тему" : "Переключить на тёмную тему"
-    );
-  }
+// --- 1. ПЕРЕКЛЮЧЕНИЕ ТЕМЫ ---
+const themeBtn = document.querySelector("#theme-toggle") || document.querySelector(".theme-toggle");
+
+function updateThemeButton() {
+  if (!themeBtn) return;
+  const isDark = document.body.classList.contains("dark");
+
+  themeBtn.textContent = isDark ? "☀" : "☾";
+  themeBtn.setAttribute("aria-pressed", String(isDark));
+  themeBtn.setAttribute(
+    "aria-label",
+    isDark ? "Переключить на светлую тему" : "Переключить на тёмную тему"
+  );
 }
 
-applyLab14Theme(localStorage.getItem("theme") === "dark");
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark");
+}
+updateThemeButton();
 
-if (typeof themeBtn !== "undefined" && themeBtn) {
-  themeBtn.addEventListener("click", () => {
-    const dark = !document.body.classList.contains("dark");
-    applyLab14Theme(dark);
-    localStorage.setItem("theme", dark ? "dark" : "light");
+if (themeBtn) {
+  themeBtn.addEventListener("click", (event) => {
+    console.log("Тип события:", event.type, "| Элемент:", event.target);
+    const isDark = document.body.classList.toggle("dark");
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+    updateThemeButton();
   });
 }
 

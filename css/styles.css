@@ -1825,3 +1825,55 @@ body.dark .back-btn {
     color: #b91c1c;
     background: #fee2e2;
 }
+
+
+.project-card {
+    position: relative;
+}
+
+.fav-btn {
+    position: absolute;
+    right: 1.15rem;
+    bottom: 0.9rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    line-height: 1;
+    transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.fav-btn:hover {
+    border-color: #ef4444;
+    color: #ef4444;
+    transform: scale(1.06);
+}
+
+.fav-btn.active {
+    background: #fef2f2;
+    border-color: #ef4444;
+    color: #dc2626;
+}
+
+body.dark .fav-btn {
+    background: #0f172a;
+    border-color: #334155;
+    color: #94a3b8;
+}
+
+body.dark .fav-btn:hover {
+    border-color: #f87171;
+    color: #f87171;
+}
+
+body.dark .fav-btn.active {
+    background: rgba(239, 68, 68, 0.16);
+    border-color: #f87171;
+    color: #f87171;
+}
